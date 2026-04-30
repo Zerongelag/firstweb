@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Frameworks</title>
+  <style>
+    <style>
+  body {
+    background-color: #0f172a; 
+    color: #f1f5f9;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: #1e293b; 
+    border: 1px solid #334155;
+    border-radius: 16px; 
+    padding: 24px;
+    margin: 20px 0;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    border-color: #6366f1;
+  }
+
+  .card img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    float: right;
+    background: #ffffff10;
+    border-radius: 12px;
+    padding: 8px;
+  }
+
+  .card h2 {
+    margin: 0 0 8px 0;
+    color: #38bdf8; 
+  }
+
+  .card p {
+    margin: 0 0 15px 0;
+    color: #94a3b8;
+    font-size: 15px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #334155;
+    color: #94a3b8;
+    border-radius: 99px; /* Pill shape */
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>
+  </style>
+</head>
+<body>
+  <div style="border: 2px solid #333; border-radius: 10px; padding: 20px; margin: 20px 0; font-family: sans-serif;">
+  <h1>JS Frameworks</h1>
+  <h2>Gabriel Louis Hartanto</h2>
+  <h3>X-1</h3>
+  <p><strong>Goal:</strong> Mengerti basic coding terutama untuk membuat web dan paham cara menyusunnya</p>
+  <h2 style="text-align: center;">😎😎😎</h2>
+</div>
+  <div id="list">Loading...</div>
+
+  <script>
+    async function loadFrameworks() {
+      var response = await fetch("https://pb-irc.artesparadox.net/api/collections/js_framework/records");
+      var data = await response.json();
+      var list = document.getElementById("list");
+
+      list.innerHTML = "";
+
+      data.items.forEach(function(fw) {
+        list.innerHTML += "<div class='card'>" +
+          "<img src='" + fw.logo + "' alt='" + fw.name + "'>" +
+          "<h2>" + fw.name + "</h2>" +
+          "<p>" + fw.description + "</p>" +
+          "<span class='badge'>Age: " + fw.age + "</span>" +
+          "<span class='badge'>Complexity: " + fw.complexity + "</span>" +
+          "</div>";
+      });
+    }
+
+    loadFrameworks();
+  </script>
+</body>
+</html>
